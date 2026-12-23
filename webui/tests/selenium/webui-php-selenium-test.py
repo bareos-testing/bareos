@@ -659,6 +659,7 @@ class SeleniumTest(unittest.TestCase):
             self.wait_for_spinner_absence()
         else:
             raise WrongCredentialsException(self.username, self.password)
+        self.wait_for_spinner_absence()
 
         self.wait_for_presence(By.ID, "menu-topnavbar-dashboard")
         if self.is_shared_session_test():
@@ -820,7 +821,7 @@ class SeleniumTest(unittest.TestCase):
         confirmation = form.get_attribute("data-confirmation")
         button.click()
         if confirmation:
-            alert = self.driver.switch_to_alert()
+            alert = self.driver.switch_to.alert
             self.assertEqual(confirmation, alert.text)
             alert.accept()
 
@@ -857,7 +858,7 @@ class SeleniumTest(unittest.TestCase):
     def close_alert_and_get_its_text(self, accept=True):
         logger = logging.getLogger()
         try:
-            alert = self.driver.switch_to_alert()
+            alert = self.driver.switch_to.alert
             alert_text = alert.text
         except NoAlertPresentException:
             return None
