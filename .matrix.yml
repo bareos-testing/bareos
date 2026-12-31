@@ -1,3 +1,4 @@
+# Test-only PR for the isolated bareos-setup Jenkins job.
 PACKAGE_TEST_POLICY:
   NEWEST_FEDORA_ONLY: true
   EXCLUDE:
